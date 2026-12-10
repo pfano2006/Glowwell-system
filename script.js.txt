@@ -1,0 +1,49 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const forms = document.querySelectorAll("form");
+
+    forms.forEach(function (form) {
+
+        form.addEventListener("submit", function (event) {
+
+            const requiredFields = form.querySelectorAll("[required]");
+
+            for (const field of requiredFields) {
+
+                if (field.value.trim() === "") {
+                    alert("Please complete all required fields.");
+                    field.focus();
+                    event.preventDefault();
+                    return;
+                }
+            }
+
+            const emailFields = form.querySelectorAll('input[type="email"]');
+
+            for (const email of emailFields) {
+
+                if (email.value.trim() !== "" &&
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+
+                    alert("Please enter a valid email address.");
+                    email.focus();
+                    event.preventDefault();
+                    return;
+                }
+            }
+
+            const password = form.querySelector('input[name="password"]');
+
+            if (password && password.value.length < 8) {
+                alert("Password must contain at least 8 characters.");
+                password.focus();
+                event.preventDefault();
+                return;
+            }
+
+        });
+
+    });
+
+});
